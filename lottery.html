@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBE Lottery</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #7c2d8c;
+      color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-color: white;
+      color: #5a287d;
+      border-radius: 25px;
+      padding: 50px 25px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    .logo img {
+      width: 80px;
+      border-radius: 10px;
+    }
+
+    h2 {
+      margin-top: 10px;
+      color: #5a287d;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .countdown {
+      margin-top: 30px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #7c2d8c;
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 20px;
+      text-align: center;
+    }
+
+    .socials img {
+      width: 30px;
+      margin: 0 10px;
+      filter: brightness(0) invert(1);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/en/d/db/Commercial_Bank_of_Ethiopia_logo.png" alt="CBE Logo">
+      <h2>CBE Lottery</h2>
+    </div>
+
+    <div class="message">
+      You log in to <b>CBE Lottery</b> and we will message you.<br>
+      <b>Good luck!</b>
+    </div>
+
+    <div class="countdown" id="countdown">04:00:00</div>
+  </div>
+
+  <div class="footer">
+    <div class="socials">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733561.png" alt="LinkedIn">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733646.png" alt="YouTube">
+    </div>
+  </div>
+
+  <script>
+    // Countdown for 4 hours (in seconds)
+    let timeLeft = 4 * 60 * 60;
+
+    function updateCountdown() {
+      const hours = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+      const minutes = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+      const seconds = String(timeLeft % 60).padStart(2, '0');
+      document.getElementById('countdown').textContent = `${hours}:${minutes}:${seconds}`;
+      if (timeLeft > 0) timeLeft--;
+    }
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
